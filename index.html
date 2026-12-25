@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple weather app powered by the OpenWeatherMap API.">
+  <title>WeatherNow | Week 3 Project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="WeatherNow home"><span class="brand-icon">☀</span> WeatherNow</a>
+      <span class="project-tag">WEEK 3 PROJECT</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">LIVE WEATHER UPDATES</p>
+      <h1>Weather, made <span>simple.</span></h1>
+      <p class="subheading">Search any city to see its current weather conditions.</p>
+    </section>
+
+    <section class="search-panel" aria-label="Weather search">
+      <form id="weather-form">
+        <label class="sr-only" for="city-input">Enter city name</label>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="city-input" type="text" placeholder="Enter city name (e.g. Bengaluru)" autocomplete="off" required>
+        <button id="search-button" type="submit">Search <span aria-hidden="true">→</span></button>
+      </form>
+      <p id="status-message" class="status" role="status">Enter a city name to get started.</p>
+    </section>
+
+    <section id="weather-card" class="weather-card hidden" aria-live="polite">
+      <div class="weather-top">
+        <div>
+          <p class="eyebrow">CURRENT WEATHER</p>
+          <h2 id="city-name">City</h2>
+          <p id="date-line" class="muted"></p>
+        </div>
+        <img id="weather-icon" class="weather-icon" alt="Weather icon">
+      </div>
+      <div class="temperature-row">
+        <p id="temperature" class="temperature">--°</p>
+        <div>
+          <p id="condition" class="condition">Weather condition</p>
+          <p id="feels-like" class="muted">Feels like --°C</p>
+        </div>
+      </div>
+      <div class="details-grid">
+        <article class="detail">
+          <span class="detail-icon">💧</span>
+          <div><p class="detail-label">Humidity</p><p id="humidity" class="detail-value">--%</p></div>
+        </article>
+        <article class="detail">
+          <span class="detail-icon">🌬️</span>
+          <div><p class="detail-label">Wind speed</p><p id="wind" class="detail-value">-- m/s</p></div>
+        </article>
+        <article class="detail">
+          <span class="detail-icon">🌡️</span>
+          <div><p class="detail-label">Pressure</p><p id="pressure" class="detail-value">-- hPa</p></div>
+        </article>
+      </div>
+      <p class="attribution">Weather data provided by OpenWeatherMap.</p>
+    </section>
+
+    <section class="api-settings">
+      <details>
+        <summary>API key settings</summary>
+        <p class="settings-help">Paste your free OpenWeatherMap API key. It is saved only in this browser on this device.</p>
+        <div class="key-row">
+          <label class="sr-only" for="api-key">OpenWeatherMap API key</label>
+          <input id="api-key" type="password" placeholder="Paste your OpenWeatherMap API key">
+          <button id="save-key" class="secondary-button" type="button">Save key</button>
+          <button id="clear-key" class="text-button" type="button">Clear</button>
+        </div>
+        <p id="key-message" class="key-message" role="status"></p>
+        <a href="https://openweathermap.org/api" target="_blank" rel="noopener">Get an API key from OpenWeatherMap ↗</a>
+      </details>
+    </section>
+
+    <footer>Built with HTML, CSS, JavaScript &amp; Fetch API <span>•</span> Week 3</footer>
+  </main>
+</body>
+</html>
